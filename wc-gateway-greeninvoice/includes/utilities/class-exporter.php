@@ -6,7 +6,7 @@
  * @subpackage Exporter
  * @author     Dor Zuberi <admin@dorzki.io>
  * @link       https://www.dorzki.io
- * @version    2.3.8
+ * @version    2.5.0
  * @since      1.4.0
  */
 
@@ -130,6 +130,7 @@ class Exporter {
 		$site_info = ( mrn_get_container() )->get( Site_Info::class );
 
 		$this->filesystem->put_contents( "{$this->get_working_directory()}/site-report.md", $site_info->output( Report_Format::MARKDOWN ) );
+		$this->filesystem->put_contents( "{$this->get_working_directory()}/site-report.txt", $site_info->output( Report_Format::TEXT ) );
 		$this->filesystem->put_contents( "{$this->get_working_directory()}/site-report.json", $site_info->output( Report_Format::JSON ) );
 	}
 
@@ -142,6 +143,7 @@ class Exporter {
 	private function create_archive_file(): string {
 		$files = [
 			"{$this->get_working_directory()}/site-report.md",
+			"{$this->get_working_directory()}/site-report.txt",
 			"{$this->get_working_directory()}/site-report.json",
 		];
 
@@ -261,6 +263,8 @@ class Exporter {
 		}
 
 		$this->filesystem->delete( "{$this->get_working_directory()}/site-report.md" );
+		$this->filesystem->delete( "{$this->get_working_directory()}/site-report.txt" );
+		$this->filesystem->delete( "{$this->get_working_directory()}/site-report.json" );
 		$this->filesystem->delete( "{$this->get_working_directory()}/site-data.zip" );
 	}
 }

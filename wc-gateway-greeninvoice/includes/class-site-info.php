@@ -6,7 +6,7 @@
  * @subpackage Site_Info
  * @author     Dor Zuberi <admin@dorzki.io>
  * @link       https://www.dorzki.io
- * @version    2.4.5
+ * @version    2.5.0
  * @since      1.4.0
  */
 
@@ -125,6 +125,9 @@ final class Site_Info {
 			case Report_Format::JSON:
 				return $this->output_as_json();
 
+			case Report_Format::TEXT:
+				return $this->output_as_text();
+
 			default:
 				return '';
 		}
@@ -220,6 +223,89 @@ final class Site_Info {
 
 		$output .= '---' . PHP_EOL;
 		$output .= '_Generated on ' . gmdate( 'd-m-Y, H:i:s' ) . '_' . PHP_EOL;
+
+		return $output;
+	}
+
+	/**
+	 * @return string
+	 *
+	 * @since 2.5.0
+	 */
+	public function output_as_text(): string {
+		$sections = [
+			'WordPress'                => $this->wp,
+			'WooCommerce'              => $this->wc,
+			'WooCommerce Tax Settings' => $this->wc_taxes,
+			'Plugin Settings'          => $this->plugin_settings,
+		];
+
+		$output = 'Site Info Report v' . self::VERSION . PHP_EOL;
+
+		foreach ( $sections as $title => $rows ) {
+			$output .= PHP_EOL . strtoupper( $title ) . PHP_EOL;
+
+			foreach ( $rows as $row ) {
+				$output .= $this->text_row( $row['label'], $row['value'] );
+			}
+		}
+
+		$extensions = [
+			'Themes'  => $this->themes,
+			'Plugins' => $this->plugins,
+		];
+
+		foreach ( $extensions as $title => $rows ) {
+			$output .= PHP_EOL . strtoupper( $title ) . PHP_EOL;
+
+			foreach ( $rows as $row ) {
+				$output .= sprintf(
+					'%s v%s by %s - Active: %s',
+					$row['name'],
+					$row['version'],
+					$row['author'],
+					$row['active']
+				) . PHP_EOL;
+			}
+		}
+
+		$output .= PHP_EOL . 'ENVIRONMENT' . PHP_EOL;
+
+		foreach ( $this->environment as $row ) {
+			$output .= $this->text_row( $row['label'], $row['value'] );
+		}
+
+		$output .= PHP_EOL . 'Generated on ' . gmdate( 'd-m-Y, H:i:s' ) . PHP_EOL;
+
+		return $output;
+	}
+
+	/**
+	 * @param string $label Row label.
+	 * @param mixed  $value Row value.
+	 *
+	 * @return string
+	 *
+	 * @since 2.5.0
+	 */
+	private function text_row( string $label, $value ): string {
+		if ( ! is_array( $value ) ) {
+			return "{$label}: {$value}" . PHP_EOL;
+		}
+
+		$output = "{$label}:" . PHP_EOL;
+
+		foreach ( array_values( $value ) as $index => $item ) {
+			$lines = explode( '<br>', (string) $item );
+
+			if ( $index > 0 && count( $lines ) > 1 ) {
+				$output .= PHP_EOL;
+			}
+
+			foreach ( $lines as $line ) {
+				$output .= '    ' . trim( $line ) . PHP_EOL;
+			}
+		}
 
 		return $output;
 	}

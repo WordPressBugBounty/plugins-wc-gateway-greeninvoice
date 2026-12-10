@@ -6,7 +6,7 @@
  * @subpackage Report_Format
  * @author     Dor Zuberi <admin@dorzki.io>
  * @link       https://www.dorzki.io
- * @version    1.4.0
+ * @version    2.5.0
  * @since      1.4.0
  */
 
@@ -33,4 +33,10 @@ final class Report_Format {
 	 * @since 1.4.0
 	 */
 	const JSON = 'json';
+	/**
+	 * @var string
+	 *
+	 * @since 2.5.0
+	 */
+	const TEXT = 'text';
 }
