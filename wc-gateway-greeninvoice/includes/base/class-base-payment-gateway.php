@@ -6,7 +6,7 @@
  * @subpackage Base_Payment_Gateway
  * @author     Dor Zuberi <admin@dorzki.io>
  * @link       https://www.dorzki.io
- * @version    2.4.2
+ * @version    2.5.1
  * @since      1.0.0
  */
 
@@ -282,6 +282,10 @@ abstract class Base_Payment_Gateway extends WC_Payment_Gateway {
 	public function payment_fields(): void {
 		parent::payment_fields();
 
+		if ( ! $this->is_capable_of( Capability::INSTALLMENTS ) ) {
+			return;
+		}
+
 		if ( $this->get_installments() > 1 || $this->options->is_advanced_installments_on() ) {
 			include MRN_WC_PATH . '/templates/frontend/installments-form.php';
 		}
@@ -298,9 +302,9 @@ abstract class Base_Payment_Gateway extends WC_Payment_Gateway {
 	public function process_payment( $order_id ): array {
 		$order = wc_get_order( $order_id );
 
-		$installments = ( empty( $_POST[ "{$this->id}_installments" ] ) ) ? 1 : absint( $_POST[ "{$this->id}_installments" ] );
+		$installments = 1;
 
-		if ( ! empty( $_POST[ "{$this->id}_installments" ] ) ) {
+		if ( $this->is_capable_of( Capability::INSTALLMENTS ) && ! empty( $_POST[ "{$this->id}_installments" ] ) ) {
 			$installments = absint( $_POST[ "{$this->id}_installments" ] );
 		}
 

@@ -3,7 +3,7 @@ Contributors: greeninvoice, dorzki
 Tags: greeninvoice, invoices, invoice, business management, credit cards
 Requires at least: 7.0
 Tested up to: 7.1.4
-Stable tag: 2.5.0
+Stable tag: 2.5.1
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -59,6 +59,9 @@ To install this add-on go to [the add-ons section](https://app.greeninvoice.co.i
 1. Go to WooCommerce &gt; Settings &gt; Payments; use the Toggle buttons to activate the payment methods (Credit Card | PayPal | bit) that will be offered to clients during checkout.
 
 == Changelog ==
+
+= 2.5.1 | 13.12.2026 =
+[BUGFIX] Fixed the installments selector showing for Bit and PayPal at classic checkout when advanced installments are on; those methods always charge in a single payment.
 
 = 2.5.0 | 10.12.2026 =
 [IMPROVE] Added a plain-text version of the site report (site-report.txt), with no Markdown formatting, to the exported site data zip.
